@@ -81,4 +81,4 @@ See [architecture](docs/architecture.md), [deployment](docs/deployment.md), and 
 
 ## Navigation
 
-The rounded translucent masthead centres its desktop links and uses a larger, section-tinted SVG ribbon to track the active section. Desktop links scroll within the landing page; mobile uses a disclosure menu with Escape/outside-click closing. Ribbon motion follows the system reduced-motion preference.
+The liquid-glass navigation tracks the current section while scrolling. Its links, including Contact, stay within the continuous landing page.
