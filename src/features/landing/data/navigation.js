@@ -3,4 +3,5 @@ export const NAVIGATION = [
   ["agenda", "Agendas"],
   ["why", "The experience"],
   ["faq", "FAQs"],
+  ["contact", "Contact"],
 ];

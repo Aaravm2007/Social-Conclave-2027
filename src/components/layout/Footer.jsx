@@ -4,7 +4,7 @@ import { CONTACT_EMAIL } from "../../features/landing/data/content.js";
 
 export default function Footer() {
   return (
-    <footer id="contact">
+    <footer id="site-footer">
       <div className="footer-top">
         <a className="footer-wordmark" href="#top">
           <div className="footer-logo-mark">
@@ -16,6 +16,7 @@ export default function Footer() {
         <div className="footer-contact">
           <Label light>Let’s talk</Label>
           <div>
+            <a href="#contact">Contact us ↗</a>
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             <div className="footer-address">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

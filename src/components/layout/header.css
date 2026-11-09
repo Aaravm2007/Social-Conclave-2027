@@ -1,0 +1,50 @@
+.ribbon-header { --ribbon-accent: #004aad; position: fixed; z-index: 90; inset: 12px 24px auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-content: space-between; gap: 20px; height: 92px; padding: 0 28px; background: color-mix(in srgb, color-mix(in srgb, #fcfbff 90%, var(--ribbon-accent)) 84%, transparent); -webkit-backdrop-filter: blur(20px) saturate(125%); backdrop-filter: blur(20px) saturate(125%); border-radius: 24px; box-shadow: 0 6px 24px #192f610d, inset 0 1px 0 #ffffffa0; color: #192f61; border-bottom: 1px solid #192f611c; transition: height .28s ease, background-color .65s ease, border-color .65s ease; }
+.ribbon-header.is-condensed { height: 82px; }
+.ribbon-brand { justify-self: start; display: flex; align-items: center; gap: 11px; min-height: 44px; font-size: 17px; font-weight: 650; letter-spacing: -.035em; white-space: nowrap; }
+.ribbon-brand img { width: 36px; height: 36px; object-fit: contain; }
+.ribbon-brand small { font-size: 12px; color: #51658e; }
+.ribbon-brand > span { max-width: 200px; opacity: 1; overflow: hidden; transition: max-width .28s, opacity .2s; }
+.is-condensed .ribbon-brand > span { max-width: 0; opacity: 0; }
+.ribbon-nav { position: relative; align-self: stretch; display: flex; align-items: center; padding-bottom: 26px; grid-column: 2; }
+.ribbon-links { display: flex; gap: clamp(10px, 2vw, 32px); }
+.ribbon-links a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 10px 2px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: translate .18s; }
+.ribbon-links a::after { content: ''; position: absolute; height: 1px; inset: auto 2px 5px; background: currentColor; transform: scaleX(0); transform-origin: center; transition: transform .18s; }
+.ribbon-links a:hover { translate: 0 -1px; }
+.ribbon-links a:hover::after, .ribbon-links a:focus-visible::after, .ribbon-links a[aria-current]::after { transform: scaleX(1); }
+.navigation-ribbon { position: absolute; width: 100%; height: 38px; bottom: 0; left: 0; pointer-events: none; }
+.navigation-ribbon path { transition: fill .65s ease; }
+.ribbon-toggle { display: none; }
+@media (min-width: 821px) and (max-width: 1100px) { .ribbon-brand > span { display: none; } }
+@media (max-width: 820px) {
+  .ribbon-header, .ribbon-header.is-condensed { display: flex; height: 68px; padding: 0 20px; inset: 10px 12px auto; border-radius: 20px; }
+  .ribbon-brand { font-size: 15px; }
+  .is-condensed .ribbon-brand > span { max-width: 200px; opacity: 1; }
+  .ribbon-toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0 8px 12px; border: 0; background: transparent; color: inherit; font-size: 13px; }
+  .ribbon-toggle span { font-size: 25px; font-weight: 400; transition: transform .18s; }
+  .menu-open .ribbon-toggle span { transform: rotate(45deg); }
+  .ribbon-nav { display: none; position: absolute; top: calc(100% - 1px); left: 0; right: 0; background: rgb(252 251 255 / 96%); border-radius: 0 0 20px 20px; border-bottom: 1px solid #192f6120; padding: 18px 24px 30px; }
+  .menu-open .ribbon-nav { max-height: calc(100dvh - 90px); overflow-y: auto; display: block; animation: nav-open .24s ease both; }
+  .ribbon-links { flex-direction: column; gap: 0; }
+  .ribbon-links a { padding: 15px 0; justify-content: center; font-size: 22px; min-height: 54px; border-bottom: 1px solid #192f6114; animation: nav-link .25s ease both; }
+  .ribbon-links a:nth-child(2) { animation-delay: .025s; }
+  .ribbon-links a:nth-child(3) { animation-delay: .05s; }
+  .ribbon-links a:nth-child(4) { animation-delay: .075s; }
+  .ribbon-links a:nth-child(5) { animation-delay: .1s; }
+  .ribbon-links a::after { right: calc(50% - 14px); left: auto; width: 28px; }
+  .ribbon-nav .navigation-ribbon { height: 30px; }
+}
+@keyframes nav-open { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes nav-link { from { opacity: 0; translate: 0 -5px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-header, .ribbon-header * { animation: none !important; transition: none !important; }
+}
+@media (max-width: 380px) {
+  .ribbon-header { gap: 12px; padding: 0 18px; }
+  .ribbon-brand { font-size: 13px; gap: 8px; }
+  .ribbon-brand img { width: 30px; height: 30px; }
+}
+/* Reserve the fixed masthead's space so organiser logos remain visible. */
+.landing-page { padding-top: 116px; }
+@media (max-width: 820px) { .landing-page { padding-top: 90px; } }
+
+@supports not (backdrop-filter: blur(1px)) { .ribbon-header { background: #f5f2fc; } }

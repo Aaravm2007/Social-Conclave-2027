@@ -13,6 +13,7 @@ import Guests from "./sections/Guests.jsx";
 import Collaboration from "./sections/Collaboration.jsx";
 import Registration from "./sections/Registration.jsx";
 import Faq from "./sections/Faq.jsx";
+import ContactSection from "../contact/ContactSection.jsx";
 
 export default function LandingPage() {
   const pageRef = useRef(null);
@@ -42,7 +43,7 @@ export default function LandingPage() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const targets = page.querySelectorAll([
       ".trust-strip > *", ".section-heading", ".about > div",
-      ".agenda-card", ".experience-heading > div",
+      ".agenda-card", ".contact-card", ".contact-signoff", ".experience-heading > div",
       ".experience-grid > article", ".programme-panel",
       ".collaboration > .label", ".collaboration > div", ".join > div", ".faq > div",
       ".day-tabs", ".visit-section", ".guest-carousel", ".floral-partners", ".floral-hero-content", ".floral-footnote",
@@ -78,6 +79,7 @@ export default function LandingPage() {
       <Collaboration />
       <Registration />
       <Faq />
+      <ContactSection />
     </main>
   );
 }

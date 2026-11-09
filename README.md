@@ -78,3 +78,7 @@ The programme controls the venue shown below it: Day 1 points to NMIMS Jyoti Dal
 Registration currently opens an organiser email enquiry; no payment gateway or QR code is included. OpenStreetMap attribution must remain visible wherever the map is shown.
 
 See [architecture](docs/architecture.md), [deployment](docs/deployment.md), and [image provenance](docs/design/image-enhancement.md).
+
+## Navigation
+
+The rounded translucent masthead centres its desktop links and uses a larger, section-tinted SVG ribbon to track the active section. Desktop links scroll within the landing page; mobile uses a disclosure menu with Escape/outside-click closing. Ribbon motion follows the system reduced-motion preference.
