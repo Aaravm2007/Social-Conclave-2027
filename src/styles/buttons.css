@@ -1,0 +1,196 @@
+/*
+ * Buttons and text links — Social Conclave design system, section 05
+ * "Website components & states".
+ *
+ * This file is the single source of truth for every call to action on the site:
+ *   - Primary action   .button                      (solid electric blue)
+ *   - Secondary action .button.button--secondary    (blue outline)
+ *   - Text link        .text-link                   (blue, underline on hover/focus)
+ *
+ * Loaded last (see main.jsx) so it overrides older section-level button rules.
+ */
+
+:root {
+  --action: #075eff;          /* Electric blue: primary action, links, dates */
+  --action-hover: #0655e6;    /* Primary darkened by 10% (design system: hover rule) */
+  --action-tint: #075eff14;   /* Light wash for secondary hover */
+  --button-height: 48px;
+  --button-radius: 8px;
+  --button-padding-x: 24px;
+  --button-font: Arimo, Arial, Helvetica, sans-serif;
+  --action-motion: 180ms ease-out; /* design system: 150–200 ms ease-out */
+}
+
+/* ---------- Primary action ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--button-height);
+  margin: 0;
+  padding: 12px var(--button-padding-x);
+  border: 1px solid var(--action);
+  border-radius: var(--button-radius);
+  background: var(--action);
+  color: #ffffff;
+  font-family: var(--button-font);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--action-motion),
+    border-color var(--action-motion),
+    color var(--action-motion),
+    transform var(--action-motion);
+}
+
+.button:hover {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+  transform: none;
+}
+
+/* Active: a 1px downward press, as specified. */
+.button:active {
+  transform: translateY(1px);
+}
+
+/* Focus: 2px brand-blue outline, 3px offset. */
+.button:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  background: #9fb9e6;
+  border-color: #9fb9e6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Secondary action ---------- */
+
+.button.button--secondary {
+  background: transparent;
+  border-color: var(--action);
+  color: var(--action);
+}
+
+.button.button--secondary:hover {
+  background: var(--action-tint);
+  border-color: var(--action);
+  color: var(--action);
+}
+
+/* ---------- Header and hero buttons ---------- */
+
+.header-button,
+.site-header .header-button {
+  padding: 12px var(--button-padding-x);
+  font-size: 16px;
+  border-radius: var(--button-radius);
+}
+
+/* The hero's "Register now" keeps its centred placement but adopts the shared shape. */
+.hero.floral-hero .floral-register {
+  min-height: var(--button-height);
+  margin: 28px auto 0;
+  padding: 12px var(--button-padding-x);
+  border: 1px solid var(--action);
+  border-radius: var(--button-radius);
+  background: var(--action);
+  color: #ffffff;
+  font-family: var(--button-font);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Blue focus ring would disappear against the blue hero, so the hero uses white. */
+.hero.floral-hero .floral-register:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ---------- Registration card ---------- */
+
+.landing-page .join-card .button,
+.join-card .button {
+  width: 100%;
+  min-height: var(--button-height);
+  padding: 12px var(--button-padding-x);
+  border-color: var(--action);
+  background: var(--action);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 24px;
+  box-shadow: none;
+}
+
+.landing-page .join-card .button:hover {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------- Text links ---------- */
+
+.text-link,
+.text-link.dark,
+.landing-page .about-intro .text-link,
+.landing-page .agenda-brief .text-link {
+  display: inline-block;
+  min-height: 44px;            /* minimum 44 × 44 px hit area */
+  padding: 10px 0;
+  border: 0;
+  color: var(--action);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+/* Underline on hover and focus; never colour alone. */
+.text-link:hover,
+.text-link:focus-visible,
+.text-link.dark:hover,
+.text-link.dark:focus-visible,
+.landing-page .about-intro .text-link:hover,
+.landing-page .about-intro .text-link:focus-visible,
+.landing-page .agenda-brief .text-link:hover,
+.landing-page .agenda-brief .text-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.text-link:focus-visible,
+.landing-page .about-intro .text-link:focus-visible,
+.landing-page .agenda-brief .text-link:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .hero.floral-hero .floral-register,
+  .landing-page .join-card .button {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:active,
+  .landing-page .join-card .button:hover {
+    transform: none;
+  }
+}

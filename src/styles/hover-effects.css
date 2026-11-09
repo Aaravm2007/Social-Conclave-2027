@@ -1,0 +1,125 @@
+/*
+ * Hover effects — content and details.
+ *
+ * Colour changes apply to any pointer device. Movement only runs when the visitor
+ * has not asked for reduced motion, and only where hover is a true pointer hover
+ * (so touch screens don't get "stuck" hover states after a tap).
+ *
+ * Brand tokens come from buttons.css: --action (#075eff).
+ */
+
+/* ---------- FAQ questions ---------- */
+
+.faq summary {
+  transition: color 180ms ease-out;
+}
+
+.faq summary > span {
+  transition: transform 0.2s, color 180ms ease-out;
+}
+
+@media (hover: hover) {
+  .faq summary:hover {
+    color: var(--action);
+  }
+
+  .faq summary:hover > span {
+    color: var(--action);
+  }
+}
+
+/* ---------- Programme timeline rows ---------- */
+
+/* Negative margins keep the rows aligned while giving the tint room to breathe. */
+.timeline li {
+  margin-inline: -16px;
+  padding-inline: 16px;
+  border-radius: 6px;
+  transition: background-color 180ms ease-out;
+}
+
+.timeline h4,
+.timeline time {
+  transition: color 180ms ease-out;
+}
+
+@media (hover: hover) {
+  .timeline li:hover {
+    background-color: #075eff0f;
+  }
+
+  .timeline li:hover h4 {
+    color: var(--action);
+  }
+}
+
+/* ---------- Partner logos ---------- */
+
+/* Logos keep their approved colours: only scale, never recolour or fade them. */
+.trust-strip img {
+  transition: transform 200ms ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .trust-strip img:hover {
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- About photo ---------- */
+
+/*
+ * The photo's grayscale is animated on scroll (story-page.css), which overrides
+ * a hover filter. The independent `scale` property avoids that conflict.
+ */
+.about-photo img {
+  transition: scale 300ms ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-photo:hover img {
+    scale: 1.02;
+  }
+}
+
+.about-photo > span {
+  transition: color 180ms ease-out;
+}
+
+@media (hover: hover) {
+  .about-photo:hover > span {
+    color: var(--action);
+  }
+}
+
+/* ---------- About numbers ---------- */
+
+/*
+ * The strong figure shifts right on hover. `translate` is a separate property
+ * from `transform`, so it doesn't clash with other transform rules.
+ */
+.about-numbers strong {
+  transition: translate 200ms ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-numbers > div:hover strong {
+    translate: 6px 0;
+  }
+}
+
+/* ---------- Reduced motion: keep colour feedback, drop movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq summary,
+  .faq summary > span,
+  .timeline li,
+  .timeline h4,
+  .timeline time,
+  .trust-strip img,
+  .about-photo img,
+  .about-photo > span,
+  .about-numbers strong {
+    transition: none;
+  }
+}
