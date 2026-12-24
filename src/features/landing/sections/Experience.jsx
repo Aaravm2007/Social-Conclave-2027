@@ -1,7 +1,36 @@
+import { useState } from "react";
 import FloralAccent from "./FloralAccent.jsx";
 import Label from "../../../components/ui/Label.jsx";
+import "./experience-prize.css";
+
+const POINTS = [
+  {
+    title: "Beyond the classroom.",
+    intro: "Get closer to the issues you’re here to solve.",
+    activities: [
+      "Field visits",
+      "A mock panchayat",
+      "Conversations with NGOs and experts",
+    ],
+  },
+  {
+    title: "Find your people.",
+    intro: "New perspectives by day. Connections that outlast the conclave.",
+    activities: ["Comedy night", "A social mixer after hours"],
+  },
+  {
+    title: "Take the experience forward.",
+    intro: "Carry your contribution home with you.",
+    activities: [
+      "An exclusive delegate kit",
+      "A UN Certificate of Participation",
+    ],
+  },
+];
 
 export default function Experience() {
+  const [openIndex, setOpenIndex] = useState(0);
+
   return (
     <section className="experience section floral-chapter" id="why">
       <div className="experience-heading">
@@ -15,36 +44,44 @@ export default function Experience() {
         </div>
         <FloralAccent variant="experience" />
       </div>
-      <div className="experience-grid">
-        <article className="prize">
-          <span>THE PRIZE POOL</span>
-          <strong>
-            ₹2.5<span>LAKH</span>
-          </strong>
-          <p>Prize pool for ideas with the potential to make a difference.</p>
-        </article>
-        <article>
-          <h3>Beyond the classroom.</h3>
-          <p>
-            Field visits, a mock panchayat, and conversations with NGOs and
-            experts. Get closer to the issues you’re here to solve.
-          </p>
-        </article>
-        <article>
-          <h3>Find your people.</h3>
-          <p>
-            New perspectives by day. Comedy night and a social mixer after
-            hours. Make connections that outlast the conclave.
-          </p>
-        </article>
-        <article>
-          <h3>Take the experience forward.</h3>
-          <p>
-            An exclusive delegate kit and a UN Certificate of Participation to
-            mark your contribution.
-          </p>
-        </article>
+
+      <div className="experience-prize">
+        <p className="experience-prize-label">The prize pool</p>
+        <strong>₹2,50,000</strong>
       </div>
+
+      <ul className="experience-points">
+        {POINTS.map((item, i) => {
+          const isOpen = openIndex === i;
+          const panelId = `experience-point-${i}`;
+          return (
+            <li key={item.title} className={isOpen ? "is-open" : undefined}>
+              <button
+                type="button"
+                className="experience-point-trigger"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpenIndex(isOpen ? null : i)}
+              >
+                <span>{item.title}</span>
+                <span className="experience-point-icon" aria-hidden="true">
+                  +
+                </span>
+              </button>
+              <div id={panelId} className="experience-point-panel">
+                <div>
+                  <p className="experience-point-intro">{item.intro}</p>
+                  <ul className="experience-point-activities">
+                    {item.activities.map((activity) => (
+                      <li key={activity}>{activity}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

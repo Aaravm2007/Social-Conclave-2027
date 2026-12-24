@@ -1,8 +1,13 @@
+import { useState } from "react";
 import "./agenda-layout.css";
 import Label from "../../../components/ui/Label.jsx";
+import AgendaModal from "./AgendaModal.jsx";
 import { AGENDAS } from "../data/content.js";
 
 export default function Agendas() {
+  const [openIndex, setOpenIndex] = useState(null);
+  const activeAgenda = openIndex === null ? null : AGENDAS[openIndex];
+
   return (
     <section id="agenda" className="section agendas">
       <div className="section-heading">
@@ -46,23 +51,42 @@ export default function Agendas() {
             <div className="agenda-content">
               <h3>{a.title}</h3>
               <p>{a.tagline}</p>
-              <details>
-                <summary>
-                  Explore the agenda <span aria-hidden="true">+</span>
-                </summary>
-                <div className="agenda-brief">
-                  {a.details.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                  <a href="#register" className="text-link dark">
-                    Bring your perspective
-                  </a>
-                </div>
-              </details>
+              <div className="agenda-card-guide">
+                {/* Placeholder: no download yet. Study guides will be added later. */}
+                <button type="button" className="agenda-guide">
+                  <svg
+                    aria-hidden="true"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 5v14M6 13l6 6 6-6" />
+                  </svg>
+                  Download study guide
+                </button>
+              </div>
+              <button
+                type="button"
+                className="agenda-open"
+                onClick={() => setOpenIndex(i)}
+                aria-haspopup="dialog"
+              >
+                Explore the agenda <span aria-hidden="true">+</span>
+              </button>
             </div>
           </article>
         ))}
       </div>
+      <AgendaModal
+        agenda={activeAgenda}
+        index={openIndex}
+        onClose={() => setOpenIndex(null)}
+      />
     </section>
   );
 }

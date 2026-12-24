@@ -1,4 +1,6 @@
 import Label from "../../../components/ui/Label.jsx";
+import CountUp from "../../../components/ui/CountUp.jsx";
+import FlipCounter from "../../../components/ui/FlipCounter.jsx";
 
 export default function About() {
   return (
@@ -41,12 +43,15 @@ export default function About() {
       <div className="about-numbers">
         <div>
           <strong>
-            10<sup>th</sup>
+            <FlipCounter start={1} end={10} />
+            <sup>th</sup>
           </strong>
           <span>Edition. A continuing movement.</span>
         </div>
         <div>
-          <strong>600+</strong>
+          <strong>
+            <CountUp end={600} suffix="+" />
+          </strong>
           <span>Delegates across past editions.</span>
         </div>
         <div>

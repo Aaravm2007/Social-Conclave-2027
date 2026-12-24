@@ -1,0 +1,115 @@
+/* Full-width prize amount */
+.landing-page .experience-prize { margin: 72px 0 0; color: #263f79; }
+.landing-page .experience-prize-label {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #55429b;
+}
+.landing-page .experience-prize strong {
+  display: block;
+  font-size: clamp(56px, 14vw, 240px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: #263f79;
+}
+
+/* Interactive points: one open at a time */
+.landing-page .experience-points {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  border-top: 1px solid #29243f1c;
+}
+.landing-page .experience-points li { border-bottom: 0}
+
+.landing-page .experience-point-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 44px;
+  padding: 26px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #192f61;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.landing-page .experience-point-trigger:hover,
+.landing-page .is-open .experience-point-trigger { color: #55429b; }
+.landing-page .experience-point-trigger:focus-visible {
+  outline: 2px solid #55429b;
+  outline-offset: 4px;
+}
+
+.landing-page .experience-point-icon {
+  flex: 0 0 auto;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.35s ease;
+}
+.landing-page .is-open .experience-point-icon { transform: rotate(45deg); }
+
+/* Smooth height reveal without fixed heights */
+.landing-page .experience-point-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.landing-page .is-open .experience-point-panel { grid-template-rows: 1fr; }
+.landing-page .experience-point-panel > div { overflow: hidden; }
+
+.landing-page .experience-point-intro {
+  margin: 0 0 16px;
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #465b81;
+}
+.landing-page .experience-point-activities {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+}
+.landing-page .experience-point-activities li {
+  position: relative;
+  padding: 6px 0 6px 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #263f79;
+}
+.landing-page .experience-point-activities li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #55429b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .experience-point-trigger,
+  .landing-page .experience-point-icon,
+  .landing-page .experience-point-panel { transition: none; }
+}
+
+@media (max-width: 700px) {
+  .landing-page .experience-prize { margin-top: 48px; }
+  .landing-page .experience-points { margin-top: 40px; }
+  .landing-page .experience-point-trigger { padding: 20px 0; }
+}

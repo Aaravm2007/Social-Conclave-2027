@@ -1,4 +1,5 @@
 import "./programme-tabs.css";
+import "./programme-schedule.css";
 import VenueMap from "./VenueMap.jsx";
 import { useState } from "react";
 import Label from "../../../components/ui/Label.jsx";
@@ -6,6 +7,8 @@ import { SCHEDULE } from "../data/content.js";
 
 export default function Programme() {
   const [day, setDay] = useState(0);
+  const current = SCHEDULE[day];
+
   return (
     <section id="schedule" className="section programme">
       <div className="section-heading">
@@ -60,7 +63,6 @@ export default function Programme() {
         aria-labelledby={`day-tab-${day}`}
       >
         <div className="day-intro">
-
           <h3>
             {
               [
@@ -71,16 +73,32 @@ export default function Programme() {
               ][day]
             }
           </h3>
-          <p>{SCHEDULE[day].venue}</p>
+          <p>{current.venue}</p>
         </div>
-        <ol className="timeline">
-          {SCHEDULE[day].items.map((x) => (
-            <li key={x.time}>
-              <time>{x.time}</time>
-              <h4>{x.title}</h4>
-            </li>
-          ))}
-        </ol>
+
+        <table className="schedule-table">
+          <caption>
+            Schedule for {current.day}, {current.date}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" className="col-no">No.</th>
+              <th scope="col" className="col-time">Time</th>
+              <th scope="col" className="col-session">Session</th>
+            </tr>
+          </thead>
+          <tbody>
+            {current.items.map((x, i) => (
+              <tr key={x.time + x.title}>
+                <td className="col-no">{String(i + 1).padStart(2, "0")}</td>
+                <th scope="row" className="col-time">
+                  {x.time}
+                </th>
+                <td className="col-session">{x.title}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <VenueMap day={day} />
     </section>
