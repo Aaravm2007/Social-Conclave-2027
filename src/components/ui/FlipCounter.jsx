@@ -1,17 +1,25 @@
+
 import { useEffect, useRef, useState } from "react";
 import "./flip-counter.css";
 
 export default function FlipCounter({ start = 1, end = 10, interval = 320 }) {
-  const [value, setValue] = useState(start);
+  const [value, setValue] = useState(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return end;
+    }
+    return start;
+  });
+
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    // Respect users who prefer reduced motion.
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setValue(end);
       return;
     }
 
@@ -22,6 +30,7 @@ export default function FlipCounter({ start = 1, end = 10, interval = 320 }) {
     const step = () => {
       current += 1;
       setValue(current);
+
       if (current < end) {
         timer = window.setTimeout(step, interval);
       }
@@ -45,16 +54,22 @@ export default function FlipCounter({ start = 1, end = 10, interval = 320 }) {
     };
   }, [start, end, interval]);
 
-   return (
-    <data ref={ref} className="flip-counter" value={value} aria-label={String(end)}>
-      {String(value)
-        .split("")
-        .map((digit, i) => (
-          // Keying by value remounts each digit so the flip plays on every change.
-          <b key={`${value}-${i}`} className="flip-digit" aria-hidden="true">
-            {digit}
-          </b>
-        ))}
+  return (
+    <data
+      ref={ref}
+      className="flip-counter"
+      value={value}
+      aria-label={String(end)}
+    >
+      {String(value).split("").map((digit, i) => (
+        <b
+          key={`${value}-${i}`}
+          className="flip-digit"
+          aria-hidden="true"
+        >
+          {digit}
+        </b>
+      ))}
     </data>
   );
 }

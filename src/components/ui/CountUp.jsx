@@ -1,8 +1,10 @@
+
 import { useEffect, useRef, useState } from "react";
 
-// Slow start, fast finish (ease-in) while the element is on screen.
+// Slow start, fast finish (ease-in).
 const easeIn = (t) => t * t * t;
-// Fast catch-up (ease-out) if the user scrolls past before it finishes.
+
+// Fast catch-up (ease-out).
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
 export default function CountUp({
@@ -11,16 +13,23 @@ export default function CountUp({
   slowDuration = 2800,
   fastDuration = 500,
 }) {
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return end;
+    }
+    return 0;
+  });
+
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    // Respect users who prefer reduced motion.
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setDisplay(end);
       return;
     }
 
@@ -39,6 +48,7 @@ export default function CountUp({
     const tick = (now) => {
       const t = Math.min((now - state.t0) / state.duration, 1);
       const fraction = state.from + (1 - state.from) * state.ease(t);
+
       state.fraction = fraction;
       setDisplay(Math.round(end * fraction));
 
@@ -61,7 +71,6 @@ export default function CountUp({
     };
 
     const speedUp = () => {
-      // Jump to the fast phase from wherever the count currently is.
       cancelAnimationFrame(state.frame);
       state.phase = "fast";
       state.from = state.fraction;
@@ -78,7 +87,6 @@ export default function CountUp({
         if (entry.isIntersecting) {
           if (!state.started) startSlow();
         } else if (state.started && state.phase === "slow") {
-          // User scrolled past before it finished: catch up fast.
           speedUp();
         }
       },
