@@ -1,6 +1,8 @@
 import FloralAccent from "./FloralAccent.jsx";
 import Label from "../../../components/ui/Label.jsx";
-import { FEES, REGISTER_HREF } from "../data/content.js";
+import RegisterButton from "../../../components/RegisterButton.jsx";
+import { FEES } from "../data/content.js";
+import "./registration-seal.css";
 
 export default function Registration() {
   return (
@@ -21,26 +23,42 @@ export default function Registration() {
         </p>
         <FloralAccent variant="invitation" />
       </div>
-      <div className="join-card">
-        <span className="label">EARLY BIRD PARTICIPATION</span>
-        <p className="join-price">
-          ₹1,600<span>/ delegate</span>
-        </p>
-        <p className="price-note">Inclusive of GST · All four days</p>
-        <ul>
-          {FEES.inclusions.map((x) => (
-            <li key={x}>{x}</li>
+
+      <article className="join-seal-card">
+        <div className="join-seal">
+          <svg className="join-seal-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <path
+                id="join-seal-path"
+                d="M 100 100 m -74 0 a 74 74 0 1 1 148 0 a 74 74 0 1 1 -148 0"
+              />
+            </defs>
+            <text>
+              <textPath href="#join-seal-path" textLength="458" lengthAdjust="spacing">
+                EARLY BIRD · ALL FOUR DAYS · EARLY BIRD · ALL FOUR DAYS ·
+              </textPath>
+            </text>
+          </svg>
+          <div className="join-seal-center">
+            <span className="join-seal-amount">₹1,600</span>
+            <span className="join-seal-unit">per delegate</span>
+          </div>
+        </div>
+
+        <ol className="join-seal-list">
+          {FEES.inclusions.map((x, i) => (
+            <li key={x}>
+              <span className="join-seal-index">{String(i + 1).padStart(2, "0")}</span>
+              <span>{x}</span>
+            </li>
           ))}
-        </ul>
-        <a
-          className="button"
-          href={REGISTER_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Register now
-        </a>
-      </div>
+        </ol>
+
+        <div className="join-seal-foot">
+          <span>{FEES.gst}</span>
+          <RegisterButton />
+        </div>
+      </article>
     </section>
   );
 }

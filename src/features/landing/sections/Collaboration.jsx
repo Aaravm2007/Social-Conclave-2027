@@ -1,4 +1,5 @@
 import Label from "../../../components/ui/Label.jsx";
+import "./collaboration-signature.css";
 
 export default function Collaboration() {
   return (

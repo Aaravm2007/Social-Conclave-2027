@@ -1,0 +1,15 @@
+/* One consistent vertical rhythm for every landing section.
+   Loaded last so it overrides the per-section padding values. */
+.landing-page > .section,
+.landing-page > section.section {
+  padding-top: clamp(56px, 6.5vw, 84px) !important;
+  padding-bottom: clamp(56px, 6.5vw, 84px) !important;
+}
+
+@media (max-width: 700px) {
+  .landing-page > .section,
+  .landing-page > section.section {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+}

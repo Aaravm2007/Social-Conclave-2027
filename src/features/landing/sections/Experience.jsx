@@ -29,7 +29,8 @@ const POINTS = [
 ];
 
 export default function Experience() {
-  const [openIndex, setOpenIndex] = useState(0);
+  // null means every point starts closed.
+  const [openIndex, setOpenIndex] = useState(null);
 
   return (
     <section className="experience section floral-chapter" id="why">

@@ -2,7 +2,10 @@ import { useState } from "react";
 import Label from "../../components/ui/Label.jsx";
 import SocialIcon from "../../components/ui/SocialIcon.jsx";
 import { CONTACT_EMAIL, EVENT, LOCATIONS } from "../landing/data/content.js";
-import "./contact-section.css";
+import "./contact-letter.css";
+
+const DIRECTIONS_HREF =
+  "https://www.google.com/maps/search/?api=1&query=Mukesh+Patel+School+of+Technology+Management+and+Engineering+Vile+Parle+West+Mumbai";
 
 export default function ContactSection() {
   const [copyStatus, setCopyStatus] = useState("");
@@ -17,60 +20,116 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="section contact-section" aria-labelledby="contact-title">
-      <div className="contact-intro section-heading">
-        <svg className="contact-bloom" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" aria-hidden="true">
-          <path d="M50 12v76M12 50h76M23 23l54 54M23 77l54-54" />
-        </svg>
-        <div>
-          <Label>Contact us</Label>
-          <h2 id="contact-title">Big ideas start<br />with <em>a hello.</em></h2>
-        </div>
-        <p>Questions about the conclave, a collaboration in mind, or simply curious? Let’s start a conversation.</p>
-      </div>
+    <section id="contact" className="section contact-letter" aria-labelledby="contact-title">
+      <header className="contact-letter-head">
+        <Label>Contact us</Label>
+        <h2 id="contact-title">
+          Big ideas start
+          <br />
+          with <em>a hello.</em>
+        </h2>
+        <p>
+          Questions about the conclave, a collaboration in mind, or simply curious?
+          Let’s start a conversation.
+        </p>
+      </header>
 
-      <div className="contact-channels">
-        <article className="contact-card contact-email">
-          <div className="contact-card-top"><Label>01 / Write to us</Label><span aria-hidden="true">↗</span></div>
+      <article className="contact-postcard">
+        <div className="contact-postcard-main">
+          <Label>01 / Write to us</Label>
           <h3>Let’s talk.</h3>
           <p>For delegate enquiries, partnerships, and everything Social Conclave.</p>
-          <a className="contact-email-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-          <div className="contact-email-actions">
-            <a className="button" href={`mailto:${CONTACT_EMAIL}`}>Send an email <span aria-hidden="true">↗</span></a>
-            <button className="contact-copy" onClick={copyEmail}>Copy email <span aria-hidden="true">⧉</span></button>
+          <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+          <div className="contact-actions">
+            <a className="button" href={`mailto:${CONTACT_EMAIL}`}>
+              Send an email <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" className="contact-copy" onClick={copyEmail}>
+              Copy email
+            </button>
           </div>
           <p className="contact-status" role="status">{copyStatus}</p>
-        </article>
+        </div>
 
-        <a className="contact-card contact-instagram" href="https://www.instagram.com/social_conclave/" target="_blank" rel="noopener noreferrer">
-          <div className="contact-card-top"><Label>02 / Behind the scenes</Label><span aria-hidden="true">↗</span></div>
-          <SocialIcon platform="instagram" />
-          <h3>Follow the<br /><em>conversation.</em></h3>
-          <p>Meet the committee. Catch the moments. Stay close to what’s next.</p>
-          <span className="contact-handle">@social_conclave</span>
-          <span className="contact-card-cta">Find us on Instagram <span aria-hidden="true">↗</span><span className="contact-sr-only"> (opens in a new tab)</span></span>
-        </a>
+        <div className="contact-postmark" aria-hidden="true">
+          <svg viewBox="0 0 140 140">
+            <defs>
+              <path id="postmark-ring" d="M70 70 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0" />
+            </defs>
+            <circle className="postmark-disc" cx="70" cy="70" r="66" />
+            <text className="postmark-text">
+              <textPath href="#postmark-ring" textLength="300" lengthAdjust="spacing">
+                MUMBAI · SOCIAL CONCLAVE · 2027 ·
+              </textPath>
+            </text>
+            <path className="postmark-envelope" d="M48 62h44v28H48z M48 62l22 16 22-16" />
+          </svg>
+        </div>
+      </article>
 
-        <article className="contact-card contact-visit">
-          <div className="contact-card-top"><Label>03 / Find us</Label><span aria-hidden="true">⌖</span></div>
-          <h3>Rooted in Mumbai.<br /><em>Open to the world.</em></h3>
-          <address>{LOCATIONS[1].venue}</address>
-          <a className="contact-card-cta" href="https://www.google.com/maps/search/?api=1&query=Mukesh+Patel+School+of+Technology+Management+and+Engineering+Vile+Parle+West+Mumbai" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span><span className="contact-sr-only"> (opens in a new tab)</span></a>
-        </article>
+      <ul className="contact-stamps">
+        <li>
+          <a
+            className="contact-stamp"
+            href="https://www.instagram.com/social_conclave/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="contact-stamp-num">02</span>
+            <SocialIcon platform="instagram" />
+            <h3>Follow the conversation.</h3>
+            <p>Meet the committee. Catch the moments. Stay close to what’s next.</p>
+            <span className="contact-stamp-meta">@social_conclave</span>
+            <span className="contact-stamp-go">
+              Find us on Instagram <span aria-hidden="true">↗</span>
+              <span className="contact-sr-only"> (opens in a new tab)</span>
+            </span>
+          </a>
+        </li>
 
-        <a className="contact-card contact-linkedin" href="https://www.linkedin.com/company/socialconclave/" target="_blank" rel="noopener noreferrer">
-          <div className="contact-card-top"><Label>04 / Stay connected</Label><SocialIcon platform="linkedin" /></div>
-          <h3>Connections with<br /><em>common purpose.</em></h3>
-          <p>Follow Social Conclave on LinkedIn for updates and conversations that move us forward.</p>
-          <span className="contact-card-cta">Connect on LinkedIn <span aria-hidden="true">↗</span><span className="contact-sr-only"> (opens in a new tab)</span></span>
-        </a>
-      </div>
+        <li>
+          <article className="contact-stamp">
+            <span className="contact-stamp-num">03</span>
+            <span className="contact-stamp-pin" aria-hidden="true">⌖</span>
+            <h3>Rooted in Mumbai.</h3>
+            <address>{LOCATIONS[1].venue}</address>
+            <a className="contact-stamp-go" href={DIRECTIONS_HREF} target="_blank" rel="noopener noreferrer">
+              Get directions <span aria-hidden="true">↗</span>
+              <span className="contact-sr-only"> (opens in a new tab)</span>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <a
+            className="contact-stamp"
+            href="https://www.linkedin.com/company/socialconclave/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="contact-stamp-num">04</span>
+            <SocialIcon platform="linkedin" />
+            <h3>Connections with common purpose.</h3>
+            <p>Follow Social Conclave on LinkedIn for updates and conversations that move us forward.</p>
+            <span className="contact-stamp-go">
+              Connect on LinkedIn <span aria-hidden="true">↗</span>
+              <span className="contact-sr-only"> (opens in a new tab)</span>
+            </span>
+          </a>
+        </li>
+      </ul>
 
       <div className="contact-signoff">
         <Label>See you at the conclave</Label>
-        <p>{EVENT.dates} <span aria-hidden="true">·</span> Mumbai, India</p>
+        <p className="contact-signoff-line">
+          {EVENT.dates} <span aria-hidden="true">·</span> Mumbai, India
+        </p>
         <p className="contact-organiser">Organised by {EVENT.organiser}</p>
-        <a href="#schedule" className="contact-card-cta">Explore the four-day programme <span aria-hidden="true">↗</span></a>
+        <a href="#schedule" className="contact-stamp-go">
+          Explore the four-day programme <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   );

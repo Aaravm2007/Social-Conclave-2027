@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { REGISTER_HREF } from "../data/content.js";
+import RegisterButton from "../../../components/RegisterButton.jsx";
 import "./floral-hero.css";
 
 export default function Hero() {
@@ -35,14 +35,7 @@ export default function Hero() {
             <span>Social</span>
             <span>Conclave <span className="floral-title-year">'27</span></span>
           </h1>
-          <a
-            className="floral-register"
-            href={REGISTER_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Register now
-          </a>
+          <RegisterButton variant="light" />
           <p className="floral-tagline">Bigger conversations.<br />Greater impact.</p>
           <div className="floral-date" aria-label="25 to 28 February 2027">
             <p aria-hidden="true">25 <b>/</b> 26 <b>/</b> 27 <b>/</b> 28</p>
@@ -54,6 +47,10 @@ export default function Hero() {
           <p>Four days. Five agendas.<br />One shared future.</p>
         </div>
       </section>
+      <div className="ticker" aria-label="Discuss. Discover. Make a difference.">
+        <span>DISCUSS</span><b>✳</b><span>DISCOVER</span><b>✳</b>
+        <span>MAKE A DIFFERENCE</span><b>✳</b><span>BE THE CHANGE</span><b>✳</b>
+      </div>
     </>
   );
 }

@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap");
+
+:root {
+  --brand-font: "DM Sans", Arial, sans-serif;
+  --brand-ink: #263f79;
+}
+
+/* One font everywhere except the hero, which keeps its own fonts.
+   Covers buttons, inputs and the old serif and italic accents. */
+*:not(.hero):not(.hero *),
+*:not(.hero):not(.hero *)::before,
+*:not(.hero):not(.hero *)::after {
+  font-family: var(--brand-font) !important;
+  font-style: normal !important;
+}
+
+/* One text colour everywhere, except text on the hero, the dark footer,
+   buttons and agenda cards, which keep their own colours for legibility. */
+body
+  :is(h1, h2, h3, h4, h5, h6, p, span, a, li, strong, b, em, i, small, label,
+      td, th, caption, summary, dt, dd, blockquote, time, data, sup, sub,
+      figcaption, legend, div)
+  :not(
+    :is(
+      button, button *,
+      .button, .button *,
+      input, textarea, select,
+      .agenda-card, .agenda-card *,
+      .agenda-modal, .agenda-modal *,
+      .hero, .hero *,
+      .site-header.on-dark, .site-header.on-dark *,
+      footer, footer *
+    )
+  ) {
+  color: var(--brand-ink) !important;
+}

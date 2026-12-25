@@ -1,0 +1,27 @@
+/* Partner sign-off: larger and clearly visible as the main partner */
+.landing-page .collaboration .collab-signature {
+  display: block;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid #29243f18;
+  font-size: clamp(20px, 2.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.landing-page .collaboration .collab-signature > span {
+  margin: 0 0.35em;
+  color: #947ab6;
+  font-weight: 400;
+}
+
+@media (max-width: 700px) {
+  .landing-page .collaboration .collab-signature {
+    margin-top: 36px;
+    font-size: clamp(18px, 6vw, 26px);
+    letter-spacing: 0.02em;
+  }
+  .landing-page .collaboration .collab-signature > span { margin: 0 0.2em; }
+}

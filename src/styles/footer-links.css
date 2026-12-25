@@ -1,0 +1,37 @@
+/* Footer social links: stacked with spacing, lift and colour change on hover */
+footer .footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+footer .footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* Contact links keep their spacing */
+footer .footer-contact a {
+  display: inline-block;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+footer .footer-contact a:hover,
+footer .footer-social a:hover {
+  transform: translateY(-3px);
+  color: #55429b;
+}
+footer .footer-contact a:focus-visible,
+footer .footer-social a:focus-visible {
+  outline: 2px solid #55429b;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footer .footer-contact a,
+  footer .footer-social a { transition: color 0.25s ease; }
+  footer .footer-contact a:hover,
+  footer .footer-social a:hover { transform: none; }
+}
