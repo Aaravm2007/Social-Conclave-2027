@@ -18,9 +18,20 @@ export default function Collaboration() {
           borders.
         </p>
       </div>
-      <span className="collab-signature">
-        SOCIAL CONCLAVE <span>×</span> BALIPARA FOUNDATION
-      </span>
+      <div className="collab-signature">
+        <span className="collab-logo collab-logo-conclave">
+          <img src="/images/logos/conclave-full.png" width="728" height="332" alt="Social Conclave 2027" />
+        </span>
+        <span className="collab-x" aria-hidden="true">×</span>
+        <span className="collab-logo collab-logo-balipara">
+          <img
+            src="/images/logos/balipara-foundation.jpeg"
+            width="580"
+            height="200"
+            alt="Balipara Foundation"
+          />
+        </span>
+      </div>
     </section>
   );
 }

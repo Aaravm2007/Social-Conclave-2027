@@ -1,27 +1,37 @@
-/* Partner sign-off: larger and clearly visible as the main partner */
+/* Partner sign-off: Social Conclave logo × Balipara Foundation logo, sized to its content */
 .landing-page .collaboration .collab-signature {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  width: fit-content;
+  max-width: 100%;
   margin-top: 48px;
-  padding-top: 28px;
-  border-top: 1px solid #29243f18;
-  font-size: clamp(20px, 2.6vw, 36px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
-.landing-page .collaboration .collab-signature > span {
-  margin: 0 0.35em;
-  color: #947ab6;
-  font-weight: 400;
+.landing-page .collaboration .collab-logo { display: block; }
+.landing-page .collaboration .collab-logo img {
+  display: block;
+  width: auto;
+  mix-blend-mode: multiply;
+}
+
+.landing-page .collaboration .collab-logo-conclave img {
+  height: clamp(64px, 6.4vw, 92px);
+}
+
+.landing-page .collaboration .collab-logo-balipara img {
+  height: clamp(52px, 5.4vw, 78px);
+}
+
+.landing-page .collaboration .collab-x {
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 300;
+  line-height: 1;
 }
 
 @media (max-width: 700px) {
-  .landing-page .collaboration .collab-signature {
-    margin-top: 36px;
-    font-size: clamp(18px, 6vw, 26px);
-    letter-spacing: 0.02em;
-  }
-  .landing-page .collaboration .collab-signature > span { margin: 0 0.2em; }
+  .landing-page .collaboration .collab-signature { margin-top: 36px; }
+  .landing-page .collaboration .collab-logo-conclave img { height: 60px; }
+  .landing-page .collaboration .collab-logo-balipara img { height: 50px; }
 }

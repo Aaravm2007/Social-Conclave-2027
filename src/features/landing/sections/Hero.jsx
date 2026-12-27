@@ -47,10 +47,6 @@ export default function Hero() {
           <p>Four days. Five agendas.<br />One shared future.</p>
         </div>
       </section>
-      <div className="ticker" aria-label="Discuss. Discover. Make a difference.">
-        <span>DISCUSS</span><b>✳</b><span>DISCOVER</span><b>✳</b>
-        <span>MAKE A DIFFERENCE</span><b>✳</b><span>BE THE CHANGE</span><b>✳</b>
-      </div>
     </>
   );
 }

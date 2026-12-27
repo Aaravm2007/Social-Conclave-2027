@@ -243,19 +243,72 @@
   }
 }
 
+/* Per-agenda text reveal, slowed so each line is clearly seen after the popup opens */
+.agenda-modal-body > * {
+  --i: 0;
+  animation-duration: 1.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-delay: calc(0.45s + var(--i) * 0.28s);
+}
+.agenda-modal-body > :nth-child(2) { --i: 1; }
+.agenda-modal-body > :nth-child(3) { --i: 2; }
+.agenda-modal-body > :nth-child(4) { --i: 3; }
+.agenda-modal-body > :nth-child(5) { --i: 4; }
+.agenda-modal-body > :nth-child(6) { --i: 5; }
+.agenda-modal-body > :nth-child(7) { --i: 6; }
+.agenda-modal-body > :nth-child(8) { --i: 7; }
+
+/* 01 The Concrete Jungle: lines rise up from below */
+.agenda-modal.agenda-0 .agenda-modal-body > * {
+  animation-name: agenda-text-rise;
+}
+/* 02 The Carbon Trade Off: lines slide in from the left */
+.agenda-modal.agenda-1 .agenda-modal-body > * {
+  animation-name: agenda-text-slide;
+}
+/* 03 Behind Closed Kitchens: each line unrolls from left to right */
+.agenda-modal.agenda-2 .agenda-modal-body > * {
+  animation-name: agenda-text-unroll;
+}
+/* 04 Wildlife at Our Doorstep: lines drop in from above and settle with a bounce */
+.agenda-modal.agenda-3 .agenda-modal-body > * {
+  animation-name: agenda-text-drop;
+  animation-timing-function: ease-out;
+}
+/* 05 From Waste to Worth: lines are wiped in from the top */
+.agenda-modal.agenda-4 .agenda-modal-body > * {
+  animation-name: agenda-text-wipe;
+}
+
+@keyframes agenda-text-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes agenda-text-slide {
+  from { opacity: 0; transform: translateX(-36px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes agenda-text-unroll {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes agenda-text-drop {
+  0% { opacity: 0; transform: translateY(-32px); }
+  60% { opacity: 1; transform: translateY(7px); }
+  80% { transform: translateY(-3px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes agenda-text-wipe {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .agenda-modal-body > * { animation: none; }
   .agenda-modal-x,
   .agenda-guide svg,
   .agenda-close,
-  .agenda-guide {
-    transition: none;
-  }
-  .agenda-guide:hover svg {
-    animation: none;
-  }
-}
-
-/* Study guide button on the agenda card, below the short description */
-.agenda-card-guide {
-  margin-top: 14px;
+  .agenda-guide { transition: none; }
+  .agenda-guide:hover svg { animation: none; }
 }
