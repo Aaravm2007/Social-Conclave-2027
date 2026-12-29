@@ -1,7 +1,7 @@
 export const NAVIGATION = [
-  ["about", "The conclave"],
+  ["about", "About"],
   ["agenda", "Agendas"],
-  ["why", "The experience"],
+  ["why", "Experience"],
   ["faq", "FAQs"],
   ["contact", "Contact"],
 ];

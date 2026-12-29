@@ -37,7 +37,6 @@
 .landing-page .join-card .button { transition: background .3s, box-shadow .3s, transform .3s; }
 .landing-page .join-card .button:hover { background: #6b50ae; box-shadow: 0 8px 22px #55429b22; transform: translateY(-2px); }
 .site-header.floral-navigation.on-light { color: #392a5b; }
-.site-header.floral-navigation.on-light .navigation a[aria-current="location"] { color: #392a5b; }
 .landing-page .guest-controls { display: flex; align-items: center; justify-content: space-between; margin: -8px 0 24px; }
 .landing-page .guest-controls > span { color: #55429b; font-size: 12px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
 .landing-page .guest-controls > span > span { color: #9a8eac; margin-left: 10px; }
@@ -116,8 +115,7 @@
 .landing-page .join-card .join-price { color: #192f61 !important; }
 .landing-page .join-price span, .landing-page .join-card .price-note,
 .landing-page .join-card .join-note { color: #465b81 !important; }
-.site-header.floral-navigation.on-light,
-.site-header.floral-navigation.on-light .navigation a[aria-current="location"] { color: #192f61; }
+.site-header.floral-navigation.on-light { color: #192f61; }
 .landing-page ~ footer { color: #192f61; }
 .landing-page ~ footer .label, .landing-page ~ footer .footer-contact a,
 .landing-page ~ footer .footer-contact > div > span, .landing-page ~ footer .footer-social > a:last-child,

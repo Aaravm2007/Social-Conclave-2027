@@ -123,14 +123,18 @@
 .floral-footnote p { font-size: 9px; line-height: 1.7; letter-spacing: .12em; text-transform: uppercase; }
 .floral-footnote p:last-child { text-align: right; }
 
-/* The existing navigation continues to float as the visitor explores the page. */
-.site-header.floral-navigation:not(.is-compact) { top: 94px; width: 560px; max-width: calc(100% - 48px); height: 48px; padding: 0 10px; justify-content: center; border-color: #ded4ef35; background: #004aad35; box-shadow: none; }
+/* Floating section navigation: a pill sized to its links, so nothing can spill out. */
+.site-header.floral-navigation { top: 94px; width: max-content; max-width: calc(100% - 24px); height: 56px; padding: 0 6px; justify-content: center; }
+.site-header.floral-navigation.is-compact { top: 14px; }
 .site-header.floral-navigation .wordmark,
 .site-header.floral-navigation .menu-button,
 .site-header.floral-navigation .header-button { display: none; }
-.site-header.floral-navigation .navigation { display: flex; flex-direction: row; align-items: center; justify-content: center; position: relative; top: auto; left: auto; right: auto; gap: 4px; padding: 4px; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.site-header.floral-navigation .navigation a { font-size: 11px; padding: 9px 15px; white-space: nowrap; }
-.site-header.floral-navigation.is-compact { top: 16px; }
+.site-header.floral-navigation.on-dark .navigation,
+.site-header.floral-navigation .navigation { display: flex; flex-direction: row; position: relative; top: auto; left: auto; right: auto; width: 100%; gap: 4px; padding: 0; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.site-header.floral-navigation .navigation a[href] { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; font-size: 14px; white-space: nowrap; color: inherit; }
+/* Solid marker behind the current section; its label takes the bar colour. */
+.site-header.floral-navigation .nav-outline { border: 0; background: currentColor; box-shadow: none; }
+.site-header.floral-navigation .navigation a[aria-current="location"] { color: var(--nav-surface, #004aad); }
 
 @media (min-width: 1600px) {
   .hero.floral-hero { padding-top: 36px; }
@@ -157,19 +161,15 @@
   .floral-date > span { font-size: 10px; letter-spacing: .25em; }
   .floral-footnote { margin-top: 28px; padding: 16px 0; gap: 16px; }
   .floral-footnote p { font-size: 8px; letter-spacing: .05em; }
-  .site-header.floral-navigation:not(.is-compact) { top: 82px; max-width: calc(100% - 32px); height: 46px; }
-  .site-header.floral-navigation .navigation { width: 100%; gap: 0; }
-  .site-header.floral-navigation .navigation a { font-size: 10px; padding: 9px 10px; }
+  .site-header.floral-navigation:not(.is-compact) { top: 82px; }
+  .site-header.floral-navigation { width: calc(100% - 24px); }
+  .site-header.floral-navigation .navigation { gap: 0; justify-content: space-between; }
+  .site-header.floral-navigation .navigation a[href] { flex: 1 0 auto; padding: 0 6px; font-size: 12px; }
 }
 @media (max-width: 360px) {
-  .site-header.floral-navigation .navigation a { font-size: 9px; padding: 9px 8px; }
+  .site-header.floral-navigation .navigation a[href] { padding: 0 3px; font-size: 11px; }
   .hero.floral-hero h1 { font-size: 24vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .floral-hero-art { animation: none; will-change: auto; transform: scale(1.06); }
-}
-
-.site-header.floral-navigation.on-dark .navigation,
-.site-header.floral-navigation.on-light .navigation {
-  background: transparent;
 }

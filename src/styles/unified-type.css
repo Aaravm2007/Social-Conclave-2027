@@ -28,7 +28,7 @@ body
       .agenda-card, .agenda-card *,
       .agenda-modal, .agenda-modal *,
       .hero, .hero *,
-      .site-header.on-dark, .site-header.on-dark *,
+      .site-header, .site-header *,
       footer, footer *
     )
   ) {
