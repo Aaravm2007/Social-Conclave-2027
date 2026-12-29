@@ -1,6 +1,6 @@
 import { REGISTER_HREF } from "../features/landing/data/content.js";
-import "./register-button.css";
 
+// Aceternity "Moving Border": a light runs around the pill.
 export default function RegisterButton({ variant = "solid" }) {
   return (
     <a
@@ -9,8 +9,10 @@ export default function RegisterButton({ variant = "solid" }) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span className="register-button-label">Register now</span>
-      <span className="register-button-chip" aria-hidden="true">↗</span>
+      <span className="register-button-face">
+        <span>Register now</span>
+        <span className="register-button-chip" aria-hidden="true">↗</span>
+      </span>
     </a>
   );
 }

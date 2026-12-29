@@ -10,6 +10,7 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 export default function CountUp({
   end = 600,
   suffix = "",
+  prefix = "",
   slowDuration = 2800,
   fastDuration = 500,
 }) {
@@ -102,8 +103,9 @@ export default function CountUp({
   }, [end, slowDuration, fastDuration]);
 
   return (
-    <data ref={ref} value={display} aria-label={`${end}${suffix}`}>
-      {display}
+    <data ref={ref} value={display} aria-label={`${prefix}${end.toLocaleString("en-IN")}${suffix}`}>
+      {prefix}
+      {display.toLocaleString("en-IN")}
       {suffix}
     </data>
   );

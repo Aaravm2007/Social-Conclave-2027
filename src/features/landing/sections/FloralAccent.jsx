@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import "./floral-accents.css";
 
 export default function FloralAccent({ variant = "bloom" }) {
   const accentRef = useRef(null);

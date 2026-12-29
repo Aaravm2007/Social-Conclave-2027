@@ -1,5 +1,4 @@
-import "./programme-tabs.css";
-import "./programme-schedule.css";
+import { motion } from "motion/react";
 import VenueMap from "./VenueMap.jsx";
 import { useState } from "react";
 import Label from "../../../components/ui/Label.jsx";
@@ -26,7 +25,7 @@ export default function Programme() {
           Vile Parle West, Mumbai
         </p>
       </div>
-      <div className="day-tabs" style={{ "--active-day": day }} role="tablist" aria-label="Event days">
+      <div className="day-tabs" role="tablist" aria-label="Event days">
         {SCHEDULE.map((d, i) => (
           <button
             key={d.day}
@@ -50,6 +49,7 @@ export default function Programme() {
             }}
             onClick={() => setDay(i)}
           >
+            {day === i && <motion.i layoutId="day-pill" className="day-pill" aria-hidden="true" />}
             <span>{d.day}</span>
             <strong>{25 + i} FEB</strong>
           </button>
@@ -89,7 +89,7 @@ export default function Programme() {
           </thead>
           <tbody>
             {current.items.map((x, i) => (
-              <tr key={x.time + x.title}>
+              <tr key={x.time + x.title} style={{ "--row": i }}>
                 <td className="col-no">{String(i + 1).padStart(2, "0")}</td>
                 <th scope="row" className="col-time">
                   {x.time}

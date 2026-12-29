@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./agenda-layout.css";
+import { TiltCard } from "../../../components/aceternity/index.jsx";
 import Label from "../../../components/ui/Label.jsx";
 import AgendaModal from "./AgendaModal.jsx";
 import { AGENDAS } from "../data/content.js";
@@ -26,7 +26,7 @@ export default function Agendas() {
       </div>
       <div className="agenda-grid">
         {AGENDAS.map((a, i) => (
-          <article className={`agenda-card agenda-${i}`} key={a.num}>
+          <TiltCard as="article" className={`agenda-card agenda-${i}`} key={a.num}>
             <div className="agenda-art">
               <img
                 src={`/images/agendas/agenda-${i}-800.webp`}
@@ -79,7 +79,7 @@ export default function Agendas() {
                 Explore the agenda <span aria-hidden="true">+</span>
               </button>
             </div>
-          </article>
+          </TiltCard>
         ))}
       </div>
       <AgendaModal

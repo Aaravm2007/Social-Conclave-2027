@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Meteors } from "../../components/aceternity/motion.jsx";
 import Label from "../../components/ui/Label.jsx";
 import SocialIcon from "../../components/ui/SocialIcon.jsx";
 import { CONTACT_EMAIL, EVENT, LOCATIONS } from "../landing/data/content.js";
-import "./contact-letter.css";
+import { Glow } from "../../components/aceternity/index.jsx";
 
 const DIRECTIONS_HREF =
   "https://www.google.com/maps/search/?api=1&query=Mukesh+Patel+School+of+Technology+Management+and+Engineering+Vile+Parle+West+Mumbai";
@@ -35,6 +36,7 @@ export default function ContactSection() {
       </header>
 
       <article className="contact-postcard">
+        <Meteors count={12} />
         <div className="contact-postcard-main">
           <Label>01 / Write to us</Label>
           <h3>Let’s talk.</h3>
@@ -67,6 +69,7 @@ export default function ContactSection() {
             <path className="postmark-envelope" d="M48 62h44v28H48z M48 62l22 16 22-16" />
           </svg>
         </div>
+        <Glow />
       </article>
 
       <ul className="contact-stamps">
@@ -77,6 +80,7 @@ export default function ContactSection() {
             target="_blank"
             rel="noopener noreferrer"
           >
+            <Glow />
             <span className="contact-stamp-num">02</span>
             <SocialIcon platform="instagram" />
             <h3>Follow the conversation.</h3>
@@ -91,6 +95,7 @@ export default function ContactSection() {
 
         <li>
           <article className="contact-stamp">
+            <Glow />
             <span className="contact-stamp-num">03</span>
             <span className="contact-stamp-pin" aria-hidden="true">⌖</span>
             <h3>Rooted in Mumbai.</h3>
@@ -109,6 +114,7 @@ export default function ContactSection() {
             target="_blank"
             rel="noopener noreferrer"
           >
+            <Glow />
             <span className="contact-stamp-num">04</span>
             <SocialIcon platform="linkedin" />
             <h3>Connections with common purpose.</h3>

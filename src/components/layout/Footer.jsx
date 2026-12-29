@@ -1,3 +1,4 @@
+import { TextHover } from "../aceternity/index.jsx";
 import Label from "../ui/Label.jsx";
 import SocialIcon from "../ui/SocialIcon.jsx";
 import { CONTACT_EMAIL } from "../../features/landing/data/content.js";
@@ -9,7 +10,6 @@ export default function Footer() {
         <a className="footer-wordmark" href="#top">
           <div className="footer-logo-mark">
             <img src="/images/logos/conclave-logo.png" alt="Social Conclave" />
-            <img className="footer-logo-lettering" src="/images/logos/conclave-logo.png" alt="" aria-hidden="true" />
           </div>
           <span>2027</span>
         </a>
@@ -54,6 +54,7 @@ export default function Footer() {
           <a href="#top">Back to top </a>
         </div>
       </div>
+      <TextHover text="SOCIAL CONCLAVE" />
       <div className="footer-bottom">
         <span>© Social Conclave 2027 · MPSTME, NMIMS</span>
         <span>25–28 February · Mumbai, India</span>

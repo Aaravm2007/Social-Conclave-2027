@@ -1,3 +1,5 @@
+import { ContainerScroll, Glow } from "../../../components/aceternity/index.jsx";
+import { ScrollWords } from "../../../components/aceternity/motion.jsx";
 import Label from "../../../components/ui/Label.jsx";
 import CountUp from "../../../components/ui/CountUp.jsx";
 import FlipCounter from "../../../components/ui/FlipCounter.jsx";
@@ -14,10 +16,7 @@ export default function About() {
         </h2>
       </div>
       <div className="about-intro">
-        <p>
-          Some conversations change the way you see the world. This is where
-          they begin.
-        </p>
+        <ScrollWords text="Some conversations change the way you see the world. This is where they begin." />
         <p>
           Social Conclave brings young people together to explore the challenges
           shaping our planet — and work towards solutions that reach beyond the
@@ -27,7 +26,7 @@ export default function About() {
           Explore what we stand for
         </a>
       </div>
-      <div className="about-photo">
+      <ContainerScroll className="about-photo">
         <img
           src="/images/events/conclave-org-960.webp"
           srcSet="/images/events/conclave-org-960.webp 960w, /images/events/conclave-org-1920.webp 1920w"
@@ -39,7 +38,7 @@ export default function About() {
           loading="lazy"
         />
         <span>Different perspectives. One shared future.</span>
-      </div>
+      </ContainerScroll>
       <div className="about-numbers">
         <div>
           <strong>
@@ -47,16 +46,19 @@ export default function About() {
             <sup>th</sup>
           </strong>
           <span>Edition. A continuing movement.</span>
+          <Glow />
         </div>
         <div>
           <strong>
             <CountUp end={600} suffix="+" />
           </strong>
           <span>Delegates across past editions.</span>
+          <Glow />
         </div>
         <div>
           <strong>05</strong>
           <span>Agendas. Real questions to solve.</span>
+          <Glow />
         </div>
       </div>
     </section>

@@ -1,6 +1,5 @@
 import Label from "../../../components/ui/Label.jsx";
 import { DIGNITARIES } from "../data/content.js";
-import "./guests-marquee.css";
 
 function GuestPortrait({ person: p, index: i }) {
   return (

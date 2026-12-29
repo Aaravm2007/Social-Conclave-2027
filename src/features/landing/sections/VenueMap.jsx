@@ -1,6 +1,5 @@
 import Label from "../../../components/ui/Label.jsx";
 import { LOCATIONS } from "../data/content.js";
-import "./venue-google-map.css";
 
 // Each embed value is only the URL from Google Maps > Share > Embed a map.
 // Do not paste the whole <iframe> tag.

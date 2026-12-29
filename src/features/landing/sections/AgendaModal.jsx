@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import "./agenda-modal.css";
 
 export default function AgendaModal({ agenda, index, onClose }) {
   const ref = useRef(null);

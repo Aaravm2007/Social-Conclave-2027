@@ -1,8 +1,6 @@
 import { useEffect, useRef } from "react";
-import "./page-motion.css";
-import "./calm-page.css";
-import "./story-page.css";
-import "./reading-rhythm.css";
+import { ShootingStars, TracingBeam, VelocityTicker } from "../../components/aceternity/motion.jsx";
+import { AGENDAS } from "./data/content.js";
 import Hero from "./sections/Hero.jsx";
 import BrandPartners from "./sections/BrandPartners.jsx";
 import About from "./sections/About.jsx";
@@ -69,8 +67,14 @@ export default function LandingPage() {
 
   return (
     <main id="main" className="landing-page" ref={pageRef}>
+      <ShootingStars />
+      <TracingBeam />
       <Hero />
       <BrandPartners />
+      <div className="ticker-band">
+        <VelocityTicker items={AGENDAS.map((a) => a.title)} />
+        <VelocityTicker items={AGENDAS.map((a) => a.title)} direction={-1} />
+      </div>
       <About />
       <Agendas />
       <Experience />

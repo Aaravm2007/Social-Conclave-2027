@@ -1,9 +1,10 @@
 import Label from "../../../components/ui/Label.jsx";
-import "./collaboration-signature.css";
+import { Beams } from "../../../components/aceternity/index.jsx";
 
 export default function Collaboration() {
   return (
     <section className="collaboration section">
+      <Beams />
       <Label>Connected across borders</Label>
       <div>
         <h2>

@@ -1,8 +1,10 @@
+import CountUp from "../../../components/ui/CountUp.jsx";
 import FloralAccent from "./FloralAccent.jsx";
+import { Meteors } from "../../../components/aceternity/motion.jsx";
 import Label from "../../../components/ui/Label.jsx";
 import RegisterButton from "../../../components/RegisterButton.jsx";
 import { FEES } from "../data/content.js";
-import "./registration-seal.css";
+import { Sparkles } from "../../../components/aceternity/index.jsx";
 
 export default function Registration() {
   return (
@@ -25,6 +27,8 @@ export default function Registration() {
       </div>
 
       <article className="join-seal-card">
+        <Sparkles count={20} />
+        <Meteors count={10} />
         <div className="join-seal">
           <svg className="join-seal-ring" viewBox="0 0 200 200" aria-hidden="true">
             <defs>
@@ -40,7 +44,7 @@ export default function Registration() {
             </text>
           </svg>
           <div className="join-seal-center">
-            <span className="join-seal-amount">₹1,600</span>
+            <span className="join-seal-amount"><CountUp prefix="₹" end={1600} slowDuration={1200} /></span>
             <span className="join-seal-unit">per delegate</span>
           </div>
         </div>

@@ -1,6 +1,5 @@
 
 import { useEffect, useRef, useState } from "react";
-import "./flip-counter.css";
 
 export default function FlipCounter({ start = 1, end = 10, interval = 320 }) {
   const [value, setValue] = useState(() => {

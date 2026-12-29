@@ -1,7 +1,8 @@
+import CountUp from "../../../components/ui/CountUp.jsx";
 import { useState } from "react";
 import FloralAccent from "./FloralAccent.jsx";
 import Label from "../../../components/ui/Label.jsx";
-import "./experience-prize.css";
+import { CardSpotlight, Lamp } from "../../../components/aceternity/index.jsx";
 
 const POINTS = [
   {
@@ -46,17 +47,19 @@ export default function Experience() {
         <FloralAccent variant="experience" />
       </div>
 
+      <Lamp>
       <div className="experience-prize">
         <p className="experience-prize-label">The prize pool</p>
-        <strong>₹2,50,000</strong>
+        <strong><CountUp prefix="₹" end={250000} slowDuration={1200} /></strong>
       </div>
+      </Lamp>
 
       <ul className="experience-points">
         {POINTS.map((item, i) => {
           const isOpen = openIndex === i;
           const panelId = `experience-point-${i}`;
           return (
-            <li key={item.title} className={isOpen ? "is-open" : undefined}>
+            <CardSpotlight as="li" key={item.title} className={isOpen ? "is-open" : ""}>
               <button
                 type="button"
                 className="experience-point-trigger"
@@ -79,7 +82,7 @@ export default function Experience() {
                   </ul>
                 </div>
               </div>
-            </li>
+            </CardSpotlight>
           );
         })}
       </ul>
