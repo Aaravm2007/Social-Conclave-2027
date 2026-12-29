@@ -1,12 +1,16 @@
-/* Partner sign-off: Social Conclave logo × Balipara Foundation logo, sized to its content */
+/* Partner sign-off: Social Conclave logo × Balipara Foundation logo, centred */
 .landing-page .collaboration .collab-signature {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: clamp(16px, 2vw, 28px);
   width: fit-content;
   max-width: 100%;
   margin-top: 48px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-self: center;
 }
 
 .landing-page .collaboration .collab-logo { display: block; }
